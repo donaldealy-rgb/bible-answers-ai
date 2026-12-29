@@ -1,1 +1,124 @@
 
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Bible Answers AI</title>
+
+<style>
+
+body{margin:0;background:#f7f5ef;color:#26352c;font-family:Georgia,serif}
+
+header{background:#243b32;color:white;text-align:center;padding:30px}
+
+header h1{margin:8px}
+
+main{max-width:650px;margin:25px auto;padding:18px}
+
+.card{background:white;padding:20px;margin:18px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+
+textarea{width:100%;height:120px;box-sizing:border-box;padding:14px;border:1px solid #bbb;border-radius:9px;font-size:17px}
+
+button{background:#a78348;color:white;border:0;border-radius:9px;padding:15px;font-size:17px;font-weight:bold;cursor:pointer}
+
+.primary{width:100%;margin-top:12px}
+
+.verse{color:#80602f;font-weight:bold}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div style="font-size:38px">📖</div>
+
+<h1>Bible Answers AI</h1>
+
+God's Word is our foundation.
+
+</header>
+
+<main>
+
+<p style="text-align:center">Discover what the Bible really says.</p>
+
+<div class="card">
+
+<h2>Ask a Bible Question</h2>
+
+<textarea id="question" placeholder="Type your Bible question here..."></textarea>
+
+<button class="primary" onclick="ask()">Find Biblical Answer</button>
+
+</div>
+
+<div class="card" id="answer" style="display:none">
+
+<h2>Biblical Answer</h2>
+
+<p id="response"></p>
+
+<p class="verse">Supporting Scripture</p>
+
+<p>Isaiah 8:20 — Compare every teaching with God's Word.</p>
+
+</div>
+
+<div class="card">
+
+<h2>Explore Bible Topics</h2>
+
+<p>✝️ Salvation and eternal life</p>
+
+<p>🕊️ The Holy Spirit</p>
+
+<p>📖 Bible prophecy</p>
+
+<p>🌅 The Second Coming</p>
+
+<p>💤 Death and resurrection</p>
+
+<p>🗓️ God's Sabbath</p>
+
+</div>
+
+<div class="card">
+
+<h3>Our foundation</h3>
+
+<p>"To the law and to the testimony: if they speak not according to this word, it is because there is no light in them."</p>
+
+<p class="verse">Isaiah 8:20 (KJV)</p>
+
+</div>
+
+</main>
+
+<script>
+
+function ask(){
+
+let q=document.getElementById('question').value.trim();
+
+if(!q){alert('Please enter a question.');return;}
+
+document.getElementById('answer').style.display='block';
+
+document.getElementById('response').textContent='Your question: '+q+'. Our secure Biblical AI answering service still needs to be connected. We will not invent an answer or Scripture reference.';
+
+}
+
+</script>
+
+</body>
+
+</html>
