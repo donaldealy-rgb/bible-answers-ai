@@ -105,18 +105,60 @@ God's Word is our foundation.
 
 <script>
 
-function ask(){
+async function ask() {
 
-let q=document.getElementById('question').value.trim();
+  let q = document.getElementById('question').value.trim();
 
-if(!q){alert('Please enter a question.');return;}
+  if (!q) {
 
-document.getElementById('answer').style.display='block';
+    alert('Please enter a question.');
 
-document.getElementById('response').textContent='Your question: '+q+'. Our secure Biblical AI answering service still needs to be connected. We will not invent an answer or Scripture reference.';
+    return;
+
+  }
+
+  document.getElementById('answer').style.display = 'block';
+
+  document.getElementById('response').textContent = 'Searching the Bible for an answer...';
+
+  try {
+
+    const result = await fetch('https://bible-answers-api.a3681761.workers.dev/', {
+
+      method: 'POST',
+
+      headers: {
+
+        'Content-Type': 'application/json'
+
+      },
+
+      body: JSON.stringify({ question: q })
+
+    });
+
+    const data = await result.json();
+
+    if (!result.ok) {
+
+      throw new Error(data.error || 'Something went wrong.');
+
+    }
+
+    document.getElementById('response').textContent =
+
+      data.answer || 'No answer was returned.';
+
+  } catch (error) {
+
+    document.getElementById('response').textContent =
+
+      'Unable to get an answer right now. Please try again. ' + error.message;
+
+  }
 
 }
-
+  
 </script>
 
 </body>
