@@ -104,7 +104,29 @@ God's Word is our foundation.
 </main>
 
 <script>
+function formatAnswer(text) {
 
+  const safe = String(text)
+
+    .replace(/&/g, '&amp;')
+
+    .replace(/</g, '&lt;')
+
+    .replace(/>/g, '&gt;');
+
+  return safe
+
+    .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+
+    .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+
+    .replace(/^# (.*)$/gm, '<h1>$1</h1>')
+
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+
+    .replace(/\n/g, '<br>');
+
+}7
 async function ask() {
 
   let q = document.getElementById('question').value.trim();
@@ -145,10 +167,9 @@ async function ask() {
 
     }
 
-    document.getElementById('response').textContent =
+    document.getElementById('response').innerHTML =
 
-      data.answer || 'No answer was returned.';
-
+formatAnswer(data.answer || 'No answer was returned.');
   } catch (error) {
 
     document.getElementById('response').textContent =
