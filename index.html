@@ -56,11 +56,10 @@ God's Word is our foundation.
 
 <input id="auth-password" type="password" placeholder="Password" style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
 
-<button onclick="signInEmail()">Sign In</button>
-<button onclick="signUpEmail()">Create Account</button>
+<button id="sign-in-button" onclick="signInEmail()">Sign In</button>
+<button id="create-account-button" onclick="signUpEmail()">Create Account</button>
 
-<p><button onclick="signInGoogle()">Continue with Google</button></p>
-
+<p><button id="google-button" onclick="signInGoogle()">Continue with Google</button></p>
 <button id="sign-out-button" onclick="signOutUser()" style="display:none">Sign Out</button>
 
 <p id="auth-message"></p>
@@ -261,6 +260,13 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session) loadStudies();
   const signOut = document.getElementById('sign-out-button');
 
+  const signIn = document.getElementById('sign-in-button');
+const createAccount = document.getElementById('create-account-button');
+const google = document.getElementById('google-button');
+
+if (signIn) signIn.style.display = session ? 'none' : 'inline-block';
+if (createAccount) createAccount.style.display = session ? 'none' : 'inline-block';
+if (google) google.style.display = session ? 'none' : 'inline-block';
   if (status) {
     status.textContent = session
       ? 'Signed in as ' + session.user.email
