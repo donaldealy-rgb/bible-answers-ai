@@ -201,7 +201,7 @@ formatAnswer(data.answer || 'No answer was returned.');
 
 const SUPABASE_KEY = "sb_publishable_v-2iKfpX2H3a0ozaTC28GA_1JeZgM-_";
 
-const supabaseClient = supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
