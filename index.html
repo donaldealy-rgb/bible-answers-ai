@@ -121,7 +121,12 @@ God's Word is our foundation.
 
 <div class="card" id="saved-studies-card" style="display:none">
 
-<h2>My Saved Bible Studies</h2>
+<h2>My Saved Bible Studies</h2><input
+  id="study-search"
+  type="search"
+  placeholder="Search my saved Bible studies..."
+  oninput="filterStudies()"
+  style="width:100%;padding:14px;box-sizing:border-box;margin:12px 0;border:1px solid #bbb;border-radius:9px;font-size:16px">
 
 <div id="saved-studies-list"></div>
 
@@ -294,7 +299,16 @@ async function signInGoogle() {
   }
 }
 
+function filterStudies() {
+  const search = document.getElementById('study-search').value.toLowerCase();
+  const studies = document.getElementById('saved-studies-list');
 
+  studies.querySelectorAll('details').forEach(study => {
+    study.style.display = study.textContent.toLowerCase().includes(search)
+      ? 'block'
+      : 'none';
+  });
+}
   async function loadStudies() {
   const list = document.getElementById('saved-studies-list');
   const card = document.getElementById('saved-studies-card');
