@@ -48,7 +48,24 @@ God's Word is our foundation.
 </header>
 
 <main>
+<div class="card">
+<h2>Your Bible Study Account</h2>
+<p id="auth-status">Sign in or create your account.</p>
 
+<input id="auth-email" type="email" placeholder="Email address" style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<input id="auth-password" type="password" placeholder="Password" style="width:100%;padding:12px;box-sizing:border-box;margin:6px 0">
+
+<button onclick="signInEmail()">Sign In</button>
+<button onclick="signUpEmail()">Create Account</button>
+
+<p><button onclick="signInGoogle()">Continue with Google</button></p>
+
+<button id="sign-out-button" onclick="signOutUser()" style="display:none">Sign Out</button>
+
+<p id="auth-message"></p>
+</div>
+  
 <p style="text-align:center">Discover what the Bible really says.</p>
 
 <div class="card">
@@ -102,7 +119,8 @@ God's Word is our foundation.
 </div>
 
 </main>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
 <script>
 function formatAnswer(text) {
 
@@ -179,7 +197,75 @@ formatAnswer(data.answer || 'No answer was returned.');
   }
 
 }
-  
+  const SUPABASE_URL = 'https://exsqbmrhdvqolbzlcedk.supabase.co';
+
+const SUPABASE_KEY = "sb_publishable_v-2iKfpX2H3a0ozaTC28GA_1JeZgM-_";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function signInEmail() {
+  const email = document.getElementById('auth-email').value;
+  const password = document.getElementById('auth-password').value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'Signed in successfully!';
+}
+
+async function signUpEmail() {
+  const email = document.getElementById('auth-email').value;
+  const password = document.getElementById('auth-password').value;
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'Account created! Check your email to confirm.';
+}
+
+async function signInGoogle() {
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  if (error) {
+    document.getElementById('auth-message').textContent = error.message;
+  }
+}
+
+async function signOutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'You have signed out.';
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  const status = document.getElementById('auth-status');
+  const signOut = document.getElementById('sign-out-button');
+
+  if (status) {
+    status.textContent = session
+      ? 'Signed in as ' + session.user.email
+      : 'Sign in or create your account.';
+  }
+
+  if (signOut) {
+    signOut.style.display = session ? 'inline-block' : 'none';
+  }
+});
 </script>
 
 </body>
