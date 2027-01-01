@@ -207,7 +207,33 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+let currentSession = null;
 
+async function saveStudy() {
+  const message = document.getElementById('save-message');
+
+  if (!currentSession) {
+    message.textContent = 'Please sign in first.';
+    return;
+  }
+
+  const question = document.getElementById('question').value.trim();
+  const answer = document.getElementById('response').innerText;
+
+  message.textContent = 'Saving your Bible study...';
+
+  const { error } = await supabaseClient
+    .from('bible_studies')
+    .insert({
+      user_id: currentSession.user.id,
+      question: question,
+      answer: answer
+    });
+
+  message.textContent = error
+    ? 'Could not save: ' + error.message
+    : 'Bible study saved successfully!';
+}
 async function signInEmail() {
   const email = document.getElementById('auth-email').value;
   const password = document.getElementById('auth-password').value;
