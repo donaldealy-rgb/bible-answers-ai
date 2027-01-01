@@ -188,6 +188,7 @@ async function ask() {
     document.getElementById('response').innerHTML =
 
 formatAnswer(data.answer || 'No answer was returned.');
+    document.getElementById("save-study-button").style.display = "inline-block";
   } catch (error) {
 
     document.getElementById('response').textContent =
