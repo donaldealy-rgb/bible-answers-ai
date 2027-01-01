@@ -196,7 +196,10 @@ async function ask() {
     document.getElementById('response').innerHTML =
 
 formatAnswer(data.answer || 'No answer was returned.');
-    document.getElementById("save-study-button").style.display = "inline-block";
+    const saveButton = document.getElementById('save-study-button');
+saveButton.disabled = false;
+saveButton.textContent = 'Save to My Bible Studies';
+document.getElementById('save-message').textContent = '';document.getElementById("save-study-button").style.display = "inline-block";
   } catch (error) {
 
     document.getElementById('response').textContent =
@@ -218,15 +221,20 @@ let currentSession = null;
 
 async function saveStudy() {
   const message = document.getElementById('save-message');
+  const button = document.getElementById('save-study-button');
 
   if (!currentSession) {
     message.textContent = 'Please sign in first.';
     return;
   }
 
+  if (button.disabled) return;
+
   const question = document.getElementById('question').value.trim();
   const answer = document.getElementById('response').innerText;
 
+  button.disabled = true;
+  button.textContent = 'Saving...';
   message.textContent = 'Saving your Bible study...';
 
   const { error } = await supabaseClient
@@ -237,9 +245,15 @@ async function saveStudy() {
       answer: answer
     });
 
-  message.textContent = error
-    ? 'Could not save: ' + error.message
-    : 'Bible study saved successfully!';
+  if (error) {
+    message.textContent = 'Could not save: ' + error.message;
+    button.disabled = false;
+    button.textContent = 'Save to My Bible Studies';
+  } else {
+    message.textContent = 'Bible study saved successfully!';
+    button.textContent = 'Study Saved!';
+    if (typeof loadStudies === 'function') loadStudies();
+  }
 }
 async function signInEmail() {
   const email = document.getElementById('auth-email').value;
