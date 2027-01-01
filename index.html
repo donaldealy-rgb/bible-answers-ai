@@ -273,7 +273,71 @@ async function signInGoogle() {
   }
 }
 
-async function signOutUser() {
+async function loadStudies() {
+  const list = document.getElementById('saved-studies-list');
+  const card = document.getElementById('saved-studies-card');
+
+  if (!currentSession) {
+    card.style.display = 'none';
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('bible_studies')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  card.style.display = 'block';
+  list.innerHTML = '';
+
+  data.forEach(study => {
+    const item = document.createElement('div');
+    item.className = 'card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = study.question;
+
+    const answer = document.createElement('p');
+    answer.textContent = study.answer;
+
+    const notes = document.createElement('textarea');
+    notes.value = study.notes || '';
+    notes.placeholder = 'Add your personal notes here...';
+
+    const save = document.createElement('button');
+    save.textContent = 'Save Notes';
+    save.onclick = async () => {
+      const { error } = await supabaseClient
+        .from('bible_studies')
+        .update({ notes: notes.value })
+        .eq('id', study.id);
+
+      alert(error ? error.message : 'Notes saved!');
+    };
+
+    const remove = document.createElement('button');
+    remove.textContent = 'Delete Study';
+    remove.onclick = async () => {
+      if (!confirm('Delete this Bible study?')) return;
+
+      const { error } = await supabaseClient
+        .from('bible_studies')
+        .delete()
+        .eq('id', study.id);
+
+      if (error) alert(error.message);
+      else loadStudies();
+    };
+
+    item.append(heading, answer, notes, save, remove);
+    list.appendChild(item);
+  });
+}async function signOutUser() {
   const { error } = await supabaseClient.auth.signOut();
 
   document.getElementById('auth-message').textContent =
