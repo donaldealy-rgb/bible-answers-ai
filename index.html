@@ -294,7 +294,8 @@ async function signInGoogle() {
   }
 }
 
-async function loadStudies() {
+
+  async function loadStudies() {
   const list = document.getElementById('saved-studies-list');
   const card = document.getElementById('saved-studies-card');
 
@@ -316,12 +317,20 @@ async function loadStudies() {
   card.style.display = 'block';
   list.innerHTML = '';
 
+  if (data.length === 0) {
+    list.textContent = 'You have no saved studies yet.';
+    return;
+  }
+
   data.forEach(study => {
-    const item = document.createElement('div');
+    const item = document.createElement('details');
     item.className = 'card';
 
-    const heading = document.createElement('h3');
+    const heading = document.createElement('summary');
     heading.textContent = study.question;
+    heading.style.cursor = 'pointer';
+    heading.style.fontWeight = 'bold';
+    heading.style.fontSize = '18px';
 
     const answer = document.createElement('p');
     answer.textContent = study.answer;
