@@ -257,7 +257,7 @@ async function signOutUser() {
 supabaseClient.auth.onAuthStateChange((event, session) => {
   const status = document.getElementById('auth-status');
   currentSession = session;
-  if (session) loadStudies();
+if (session && typeof loadStudies === 'function') loadStudies();
   const signOut = document.getElementById('sign-out-button');
 
   const signIn = document.getElementById('sign-in-button');
