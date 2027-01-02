@@ -357,7 +357,7 @@ function filterStudies() {
     heading.style.fontSize = '18px';
 
     const answer = document.createElement('p');
-    answer.textContent = study.answer;
+    answer.innerHTML = formatAnswer(study.answer);
 
     const notes = document.createElement('textarea');
     notes.value = study.notes || '';
