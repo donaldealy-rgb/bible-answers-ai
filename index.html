@@ -159,6 +159,9 @@ function formatAnswer(text) {
 
 }7
 async function ask() {
+  const saveButton = document.getElementById('save-study-button');
+saveButton.disabled = false;
+saveButton.textContent = 'Save to My Bible Studies';
 
   let q = document.getElementById('question').value.trim();
 
